@@ -4,6 +4,7 @@ import startOfDay from 'date-fns/start_of_day';
 const todayDiv = document.getElementById('today');
 const daysTillChristmasDiv = document.getElementById('daysTillChristmas');
 const shareButton = document.getElementById('share');
+const shareLabel = document.getElementById('shareLabel');
 const shareUrl = document.querySelector('link[rel="canonical"]').href;
 
 const today = startOfDay(new Date());
@@ -44,9 +45,9 @@ shareButton.addEventListener('click', async () => {
 	}
 
 	await navigator.clipboard.writeText(shareUrl);
-	shareButton.textContent = 'Link copied!';
+	shareLabel.textContent = 'Link copied!';
 	setTimeout(() => {
-		shareButton.textContent = 'Share the eves';
+		shareLabel.textContent = 'Share the eves';
 	}, 2000);
 });
 
