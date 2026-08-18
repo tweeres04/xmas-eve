@@ -6,14 +6,30 @@
 		<title>How many eves till Christmas?</title>
 		<meta name="description" content="A fun little Christmas countdown site.">
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<link rel="canonical" href="https://howmanyeves.tweeres.ca/" />
+		<meta property="og:type" content="website" />
+		<meta property="og:url" content="https://howmanyeves.tweeres.ca/" />
+		<meta property="og:title" content="How many eves till Christmas?" />
+		<meta
+			property="og:description"
+			content="A fun little Christmas countdown site."
+		/>
+		<meta
+			property="og:image"
+			content="https://howmanyeves.tweeres.ca/og.png"
+		/>
+		<meta property="og:image:width" content="1200" />
+		<meta property="og:image:height" content="630" />
+		<meta property="og:image:alt" content="How many eves till Christmas?" />
+		<meta name="twitter:card" content="summary_large_image" />
 		<style>
 			body {
 				background-color: #b90b0b;
+				font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+					Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
 			}
 
 			p {
-				font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
-					Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
 				font-size: 3rem;
 				text-align: center;
 				color: white;
@@ -22,6 +38,19 @@
 
 			#daysTillChristmas {
 				font-size: 2rem;
+			}
+
+			#share {
+				display: block;
+				margin: 0 auto 3rem;
+				padding: 0.75rem 2rem;
+				font-family: inherit;
+				font-size: 1.5rem;
+				color: #b90b0b;
+				background-color: white;
+				border: none;
+				border-radius: 0.5rem;
+				cursor: pointer;
 			}
 		</style>
 	</head>
@@ -33,5 +62,6 @@
 		<p class="christmas-trees">🎄🎄🎄🎄🎄</p>
 		<p id="daysTillChristmas"></p>
 		<p class="christmas-trees">🎄🎄🎄🎄🎄</p>
+		<button id="share" type="button">Share the eves</button>
 	</body>
 </html>

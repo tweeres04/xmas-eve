@@ -3,6 +3,8 @@ import startOfDay from 'date-fns/start_of_day';
 
 const todayDiv = document.getElementById('today');
 const daysTillChristmasDiv = document.getElementById('daysTillChristmas');
+const shareButton = document.getElementById('share');
+const shareUrl = document.querySelector('link[rel="canonical"]').href;
 
 const today = startOfDay(new Date());
 let xmas = new Date(today.getFullYear(), 11, 25);
@@ -13,10 +15,40 @@ if (today > xmas) {
 
 const difference = differenceInDays(xmas, today);
 
-todayDiv.textContent = `Christmas ${buildEves([], difference)}`;
-daysTillChristmasDiv.textContent = `(${difference} day${
+const todayText = `Christmas ${buildEves([], difference)}`;
+const daysTillChristmasText = `(${difference} day${
 	difference === 1 ? '' : 's'
 } till Christmas)`;
+
+todayDiv.textContent = todayText;
+daysTillChristmasDiv.textContent = daysTillChristmasText;
+
+shareButton.addEventListener('click', async () => {
+	const shareText = `Today is ${todayText} ${daysTillChristmasText}`;
+
+	if (navigator.share) {
+		try {
+			await navigator.share({
+				title: document.title,
+				text: shareText,
+				url: shareUrl
+			});
+		} catch (error) {
+			// The share sheet throws this when you back out of it
+			if (error.name !== 'AbortError') {
+				throw error;
+			}
+		}
+
+		return;
+	}
+
+	await navigator.clipboard.writeText(shareUrl);
+	shareButton.textContent = 'Link copied!';
+	setTimeout(() => {
+		shareButton.textContent = 'Share the eves';
+	}, 2000);
+});
 
 function buildEves(currentEves, numberOfEves) {
 	return numberOfEves > 0
