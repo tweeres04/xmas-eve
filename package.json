@@ -17,6 +17,7 @@
 		"clean": "rm -rf dist",
 		"build": "yarn clean && webpack --config webpack.config.js",
 		"dev": "webpack --watch",
-		"start": "node server.mjs"
+		"start": "node server.mjs",
+		"deploy": "./deploy.sh"
 	}
 }
