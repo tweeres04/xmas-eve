@@ -1,5 +1,4 @@
-import differenceInDays from 'date-fns/difference_in_days';
-import startOfDay from 'date-fns/start_of_day';
+import { evesText } from './eves.mjs';
 
 const todayDiv = document.getElementById('today');
 const daysTillChristmasDiv = document.getElementById('daysTillChristmas');
@@ -7,19 +6,9 @@ const shareButton = document.getElementById('share');
 const shareLabel = document.getElementById('shareLabel');
 const shareUrl = document.querySelector('link[rel="canonical"]').href;
 
-const today = startOfDay(new Date());
-let xmas = new Date(today.getFullYear(), 11, 25);
-
-if (today > xmas) {
-	xmas = new Date(today.getFullYear() + 1, 11, 25);
-}
-
-const difference = differenceInDays(xmas, today);
-
-const todayText = `Christmas ${buildEves([], difference)}`;
-const daysTillChristmasText = `(${difference} day${
-	difference === 1 ? '' : 's'
-} till Christmas)`;
+// The server already rendered today's eves; this recomputes them from the
+// visitor's own clock, which matters across midnight and time zones
+const { todayText, daysTillChristmasText } = evesText(new Date());
 
 todayDiv.textContent = todayText;
 daysTillChristmasDiv.textContent = daysTillChristmasText;
@@ -50,9 +39,3 @@ shareButton.addEventListener('click', async () => {
 		shareLabel.textContent = 'Share the eves';
 	}, 2000);
 });
-
-function buildEves(currentEves, numberOfEves) {
-	return numberOfEves > 0
-		? buildEves([...currentEves, 'Eve'], numberOfEves - 1)
-		: currentEves.join(' ');
-}

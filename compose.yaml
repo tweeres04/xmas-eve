@@ -1,0 +1,9 @@
+services:
+  howmanyeves:
+    build: .
+    restart: unless-stopped
+    environment:
+      # so "today" flips at midnight in Victoria, not UTC
+      TZ: America/Vancouver
+    ports:
+      - '8080:3000'
